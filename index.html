@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.github.com">
+<title>AliGtb Manager</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8c3R5bGU+Lmh7c3Ryb2tlLWRhc2hhcnJheTo2MCAxMjthbmltYXRpb246ciAzcyBsaW5lYXIgaW5maW5pdGV9QGtleWZyYW1lcyBye3Rve3N0cm9rZS1kYXNob2Zmc2V0Oi0xNDR9fTwvc3R5bGU+CjxwYXRoIGNsYXNzPSJoIiBkPSJNNTAgNSA4OSAyN3Y0Nkw1MCA5NSAxMSA3M1YyN1oiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0yMiA2OCAzNiAzMmwxNCAzNk0yNyA1NmgxOE02MSAzMnYzNiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTc0IDQ3djIxIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iNiIvPjxjaXJjbGUgY3g9Ijc0IiBjeT0iMzUiIHI9IjQiIGZpbGw9IiNkYzI2MjYiLz4KPC9zdmc+Cg=="><style>
+:root{--bg:#000;--card:#0c0f16;--line:#222a3a;--blue:#2563eb;--sky:#60a5fa;--red:#dc2626;--text:#f3f5fa;--mute:#98a2b8}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--card)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,var(--blue) 70%,var(--red) 70%)}
+header img{width:38px}
+h1{flex:1;margin:0;font-size:18px;line-height:1.25}h1 span{color:var(--sky)}
+h1::after{content:"by Ali Sial";display:block;font-size:12px;font-weight:400;color:var(--mute)}
+main{max-width:800px;margin:auto;padding:16px}
+.panel{display:grid;gap:14px;max-width:420px;margin:8vh auto 0;padding:28px 22px;justify-items:center;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:12px}
+.big{width:96px}
+input,textarea{width:100%;padding:12px;background:#05070b;color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit}
+input[type=checkbox]{width:auto;accent-color:var(--blue)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+button{font:inherit;font-weight:600;padding:11px 14px;cursor:pointer;color:#fff;background:var(--blue);border:1px solid transparent;border-radius:8px}
+button:active{filter:brightness(1.3)}
+#connect{width:100%}
+#logout,#back,#close,#copySite,#copyRepo,#upload,#zip,#visibility{background:transparent;border-color:var(--line)}
+#host,.danger{background:var(--red)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}.bar input,.bar b{flex:1;min-width:0;overflow-wrap:anywhere}.bar b{color:var(--sky)}
+.bar b:empty{display:none}
+.row{display:flex;gap:8px;margin-bottom:8px}
+.row .open{flex:1;min-width:0;text-align:left;font-weight:500;padding:14px;overflow-wrap:anywhere;background:var(--card);border-color:var(--line);border-left:3px solid var(--blue)}
+textarea{height:70vh;white-space:pre;tab-size:2;font:13px/1.5 ui-monospace,monospace}
+#toast{position:fixed;left:12px;right:12px;bottom:12px;z-index:10;max-width:420px;margin:auto;padding:13px 16px;background:var(--card);border:1px solid var(--blue);border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+</style>
+</head><body>
+<header><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8c3R5bGU+Lmh7c3Ryb2tlLWRhc2hhcnJheTo2MCAxMjthbmltYXRpb246ciAzcyBsaW5lYXIgaW5maW5pdGV9QGtleWZyYW1lcyBye3Rve3N0cm9rZS1kYXNob2Zmc2V0Oi0xNDR9fTwvc3R5bGU+CjxwYXRoIGNsYXNzPSJoIiBkPSJNNTAgNSA4OSAyN3Y0Nkw1MCA5NSAxMSA3M1YyN1oiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0yMiA2OCAzNiAzMmwxNCAzNk0yNyA1NmgxOE02MSAzMnYzNiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTc0IDQ3djIxIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iNiIvPjxjaXJjbGUgY3g9Ijc0IiBjeT0iMzUiIHI9IjQiIGZpbGw9IiNkYzI2MjYiLz4KPC9zdmc+Cg==" alt=""><h1>AliGtb <span>Manager</span></h1><button id="logout" hidden>Logout</button></header>
+<main>
+<section id="login" class="panel">
+  <img class="big" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8c3R5bGU+Lmh7c3Ryb2tlLWRhc2hhcnJheTo2MCAxMjthbmltYXRpb246ciAzcyBsaW5lYXIgaW5maW5pdGV9QGtleWZyYW1lcyBye3Rve3N0cm9rZS1kYXNob2Zmc2V0Oi0xNDR9fTwvc3R5bGU+CjxwYXRoIGNsYXNzPSJoIiBkPSJNNTAgNSA4OSAyN3Y0Nkw1MCA5NSAxMSA3M1YyN1oiIHN0cm9rZT0iIzI1NjNlYiIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik0yMiA2OCAzNiAzMmwxNCAzNk0yNyA1NmgxOE02MSAzMnYzNiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjYiLz4KPHBhdGggZD0iTTc0IDQ3djIxIiBzdHJva2U9IiNkYzI2MjYiIHN0cm9rZS13aWR0aD0iNiIvPjxjaXJjbGUgY3g9Ijc0IiBjeT0iMzUiIHI9IjQiIGZpbGw9IiNkYzI2MjYiLz4KPC9zdmc+Cg==" alt="">
+  <input id="token" type="password" placeholder="GitHub token paste karein" autocomplete="off">
+  <label><input id="remember" type="checkbox"> Is phone par token yaad rakho</label>
+  <button id="connect">Connect</button>
+</section>
+<section id="repos" hidden>
+  <div class="bar"><input id="search" placeholder="Repo search"><button id="newRepo">+ Repo</button></div>
+  <div id="repoList"></div>
+</section>
+<section id="files" hidden>
+  <div class="bar"><button id="back">← Back</button><b id="path"></b></div>
+  <div class="bar"><button id="newFile">+ File</button><button id="upload">Upload</button><button id="zip">ZIP</button><button id="visibility"></button><button id="delRepo" class="danger">Delete repo</button></div>
+  <div class="bar"><button id="host">🚀 Host</button><button id="copySite">🔗 Copy site link</button><button id="copyRepo">📋 Copy repo link</button></div>
+  <div class="bar"><b id="siteLink"></b></div>
+  <input id="picker" type="file" multiple hidden>
+  <div id="fileList"></div>
+</section>
+<section id="editor" hidden>
+  <div class="bar"><button id="close">← Back</button><b id="fileName"></b><button id="save">Commit</button></div>
+  <textarea id="code" spellcheck="false"></textarea>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+"use strict";
+var token = "";
+async function gh(path, method, body) {
+  const res = await fetch("https://api.github.com" + path, {
+    method: method || "GET", cache: "no-store",
+    headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const data = res.status === 204 ? null : await res.json().catch(() => null);
+  if (!res.ok) {
+    const e = new Error((data && data.message) || "Error " + res.status);
+    e.status = res.status; throw e;
+  }
+  return data;
+}
+const encPath = p => p.split("/").map(encodeURIComponent).join("/");
+function toB64(bytes) {
+  let s = "";
+  for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  return btoa(s);
+}
+function fromB64(b64) {
+  const bytes = Uint8Array.from(atob(b64.replace(/\n/g, "")), c => c.charCodeAt(0));
+  return new TextDecoder("utf-8", { fatal: true, ignoreBOM: true }).decode(bytes);
+}
+const $ = id => document.getElementById(id);
+let repos = [], repo = null, dir = "", items = [], file = null;
+
+function toast(msg) {
+  $("toast").textContent = msg; $("toast").className = "show";
+  clearTimeout(toast.t); toast.t = setTimeout(() => $("toast").className = "", 3500);
+}
+function show(id) { ["login","repos","files","editor"].forEach(s => $(s).hidden = s !== id); }
+let busy = false;
+async function run(fn) {
+  if (busy) return;
+  busy = true; document.body.style.cursor = "wait";
+  try { await fn(); } catch (e) { toast("Error: " + e.message); }
+  busy = false; document.body.style.cursor = "";
+}
+function row(box, label, open, del) {
+  const div = document.createElement("div"); div.className = "row";
+  const b = document.createElement("button"); b.className = "open"; b.textContent = label; b.onclick = () => run(open);
+  div.append(b);
+  if (del) { const d = document.createElement("button"); d.className = "danger"; d.textContent = "✕"; d.onclick = () => run(del); div.append(d); }
+  box.append(div);
+}
+const base = () => "/repos/" + repo.full_name;
+const join = name => dir ? dir + "/" + name : name;
+
+async function connect() {
+  token = $("token").value.trim();
+  if (!token) return toast("Token dalein");
+  await loadRepos();
+  sessionStorage.setItem("ali_token", token);
+  if ($("remember").checked) localStorage.setItem("ali_token", token);
+  $("token").value = ""; $("logout").hidden = false;
+}
+async function loadRepos() {
+  const all = [];
+  for (let page = 1; ; page++) {
+    const part = await gh("/user/repos?per_page=100&sort=updated&page=" + page);
+    all.push(...part);
+    if (part.length < 100) break;
+  }
+  repos = all; drawRepos(); show("repos");
+}
+function drawRepos() {
+  const q = $("search").value.toLowerCase();
+  $("repoList").textContent = "";
+  repos.filter(r => r.full_name.toLowerCase().includes(q)).forEach(r =>
+    row($("repoList"), (r.private ? "🔒 " : "🌐 ") + r.full_name, async () => {
+      repo = r; await openDir("");
+    }));
+}
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast("Link copy ho gaya"); }
+  catch (e) { prompt("Link yahan se copy karein", text); }
+}
+async function getSite() {
+  try { return await gh(base() + "/pages"); }
+  catch (e) { if (e.status === 404) return null; throw e; }
+}
+async function openDir(path) {
+  let list = [];
+  try { list = await gh(base() + "/contents/" + encPath(path)); }
+  catch (e) { if (!(e.status === 404 && !path)) throw e; }
+  dir = path; items = list.sort((a, b) => a.type.localeCompare(b.type) || a.name.localeCompare(b.name));
+  $("path").textContent = repo.name + "/" + dir;
+  $("visibility").textContent = repo.private ? "Make public" : "Make private";
+  $("siteLink").textContent = "";
+  $("fileList").textContent = "";
+  items.forEach(f => row($("fileList"), (f.type === "dir" ? "📁 " : "📄 ") + f.name,
+    () => f.type === "dir" ? openDir(f.path) : openFile(f.path),
+    f.type === "file" && (async () => {
+      if (!confirm(f.path + " delete karein?")) return;
+      await gh(base() + "/contents/" + encPath(f.path), "DELETE", { message: "Delete " + f.path, sha: f.sha });
+      toast("Delete ho gayi"); await openDir(dir);
+    })));
+  show("files");
+}
+async function openFile(path) {
+  const f = await gh(base() + "/contents/" + encPath(path));
+  if (f.type !== "file" || f.encoding !== "base64") throw new Error("Ye file yahan edit nahi ho sakti (bari file ya link)");
+  let text;
+  try { text = fromB64(f.content); } catch (e) { throw new Error("Binary file edit nahi ho sakti"); }
+  file = { path, sha: f.sha, crlf: text.includes("\r\n") };
+  $("code").value = text; file.old = $("code").value;
+  $("fileName").textContent = path; show("editor");
+}
+async function put(path, bytes, sha) {
+  return gh(base() + "/contents/" + encPath(path), "PUT",
+    { message: (sha ? "Update " : "Add ") + path, content: toB64(bytes), sha });
+}
+
+$("connect").onclick = () => run(connect);
+$("logout").onclick = () => { localStorage.removeItem("ali_token"); sessionStorage.removeItem("ali_token"); location.reload(); };
+$("search").oninput = drawRepos;
+$("back").onclick = () => run(() => dir ? openDir(dir.split("/").slice(0, -1).join("/")) : loadRepos());
+$("close").onclick = () => {
+  if ($("code").value !== file.old && !confirm("Changes save nahi huay. Wapas jayein?")) return;
+  run(() => openDir(dir));
+};
+$("save").onclick = () => run(async () => {
+  let text = $("code").value;
+  if (file.crlf) text = text.replace(/\n/g, "\r\n");
+  const r = await put(file.path, new TextEncoder().encode(text), file.sha);
+  file.sha = r.content.sha; file.old = $("code").value; toast("Commit ho gaya");
+});
+$("newRepo").onclick = () => run(async () => {
+  const name = prompt("Naye repo ka naam"); if (!name) return;
+  await gh("/user/repos", "POST", { name, private: confirm("Private rakhein? (OK = private, Cancel = public)"), auto_init: true });
+  await loadRepos(); toast("Repo ban gaya");
+});
+$("newFile").onclick = () => run(async () => {
+  const name = prompt("File ka naam (folder ke liye: folder/file.txt)"); if (!name) return;
+  await put(join(name), new Uint8Array()); await openDir(dir);
+});
+$("upload").onclick = () => $("picker").click();
+$("picker").onchange = () => run(async () => {
+  const chosen = [...$("picker").files];
+  try {
+    for (const f of chosen) {
+      const old = items.find(i => i.name === f.name);
+      if (old && !confirm(f.name + " pehle se hai. Replace karein?")) continue;
+      toast("Upload: " + f.name);
+      await put(join(f.name), new Uint8Array(await f.arrayBuffer()), old && old.sha);
+    }
+    toast("Upload complete");
+  } finally { $("picker").value = ""; await openDir(dir); }
+});
+$("zip").onclick = () => window.open(repo.html_url + "/archive/refs/heads/" + encPath(repo.default_branch) + ".zip");
+$("visibility").onclick = () => run(async () => {
+  if (!confirm(repo.full_name + ": " + $("visibility").textContent + "?")) return;
+  repo = await gh(base(), "PATCH", { private: !repo.private }); await openDir(dir);
+});
+$("host").onclick = () => run(async () => {
+  let site = await getSite();
+  if (!site) {
+    if (!confirm(repo.full_name + " ko GitHub Pages par host karein? Website sab ko nazar aayegi.")) return;
+    try { await gh(base() + "/contents/index.html"); }
+    catch (e) {
+      if (e.status !== 404) throw e;
+      if (!confirm("index.html nahi mili, home page shayad 404 dikhaye. Phir bhi host karein?")) return;
+    }
+    await gh(base() + "/pages", "POST", { source: { branch: repo.default_branch, path: "/" } });
+    site = await getSite();
+    toast("Host ho gaya. Link 1-2 minute mein chalega");
+  } else toast("Ye repo pehle se hosted hai");
+  if (site) $("siteLink").textContent = site.html_url;
+});
+$("copySite").onclick = () => run(async () => {
+  const site = await getSite();
+  if (!site) return toast("Pehle Host dabayein");
+  $("siteLink").textContent = site.html_url;
+  await copy(site.html_url);
+});
+$("copyRepo").onclick = () => run(() => copy(repo.html_url));
+$("delRepo").onclick = () => run(async () => {
+  if (prompt("Hamesha ke liye delete hoga. Confirm karne ko likhein: " + repo.name) !== repo.name) return;
+  await gh(base(), "DELETE"); await loadRepos(); toast("Repo delete ho gaya");
+});
+
+const savedToken = sessionStorage.getItem("ali_token") || localStorage.getItem("ali_token");
+if (savedToken) { $("token").value = savedToken; run(connect); }
+</script>
+</body></html>
